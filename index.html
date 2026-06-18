@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeathMatch Classes</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#0f1117;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+h1{
+    text-align:center;
+    margin:30px 0;
+}
+
+.classes{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.class-btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#ff3c3c;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+.class-btn:hover{
+    transform:scale(1.05);
+}
+
+.info{
+    max-width:1000px;
+    margin:40px auto;
+    background:#1a1f29;
+    border-radius:15px;
+    padding:30px;
+}
+
+.info img{
+    width:100%;
+    max-width:500px;
+    border-radius:15px;
+    display:block;
+    margin:20px auto;
+}
+
+.section-title{
+    color:#ff4747;
+    margin-top:30px;
+}
+
+.stats{
+    margin-top:30px;
+}
+
+.stat{
+    margin:15px 0;
+}
+
+.bar{
+    height:16px;
+    background:#2a2f3d;
+    border-radius:30px;
+    overflow:hidden;
+    margin-top:5px;
+}
+
+.fill{
+    height:100%;
+    border-radius:30px;
+}
+
+.damage{
+    background:#ff3b3b;
+}
+
+.defense{
+    background:#3498ff;
+}
+
+.speed{
+    background:#2ecc71;
+}
+
+.difficulty{
+    background:#f1c40f;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Выберите класс</h1>
+
+<div class="classes">
+
+<button class="class-btn" onclick="showClass('tank')">
+Tank
+</button>
+
+<button class="class-btn" onclick="showClass('rocketer')">
+Rocketer
+</button>
+
+<button class="class-btn" onclick="showClass('bomb')">
+Bomb Men
+</button>
+
+<button class="class-btn" onclick="showClass('assassin')">
+Assassin
+</button>
+
+</div>
+
+<div id="info" class="info">
+
+<h2>Выберите класс сверху</h2>
+
+</div>
+
+<script>
+
+const classes = {
+
+tank:{
+name:"Tank",
+
+desc:"Медленный, но невероятно живучий класс. Обладает огромным запасом здоровья и способен выдерживать сильнейшие атаки. Основное оружие стреляет прямо. Существует вариант с рикошетом от стен.",
+
+playerImg:"https://voca-land.sgp1.cdn.digitaloceanspaces.com/0/1757658498200/27dbeb43.jpg",
+
+vehicleName:"Боевой Танк",
+
+vehicleDesc:"Тяжелобронированный танк с мощной пушкой. Главная задача — удерживать позиции и принимать урон на себя.",
+
+vehicleImg:"https://png.pngtree.com/thumb_back/fh260/background/20240704/pngtree-dark-style-war-tank-3-o-on-battlefield-beautiful-background-image_15966126.jpg",
+
+damage:45,
+defense:100,
+speed:20,
+difficulty:35
+},
+
+rocketer:{
+name:"Rocketer",
+
+desc:"Использует RPG. Большинство врагов погибает от одного попадания. Танк выдерживает три прямых попадания.",
+
+playerImg:"https://cdnstatic.rg.ru/uploads/images/211/44/52/RPG-7_strelba_ucheniia_Iurij_Smitiuk_TASS_1000.jpg",
+
+vehicleName:"Ракетная установка",
+
+vehicleDesc:"Мобильная техника с огромным взрывным уроном. Идеальна для уничтожения групп врагов.",
+
+vehicleImg:"https://i.playground.ru/e/oSwzTIIOms9T3IockfZxYQ.png?800x450",
+
+damage:90,
+defense:40,
+speed:50,
+difficulty:50
+},
+
+bomb:{
+name:"Bomb Men",
+
+desc:"Специалист по взрывчатке. Бросает бомбы по дуге и наносит сплэш-урон по площади.",
+
+playerImg:"https://img.magnific.com/premium-photo/portrait-young-soldier-camouflage-with-grenade-dark-wall_140725-153694.jpg",
+
+vehicleName:"Бомбардир",
+
+vehicleDesc:"Использует мощные бомбы для контроля территории и нанесения массового урона.",
+
+vehicleImg:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Granada_de_mano_polaca_WZ._GR._31.JPG/960px-Granada_de_mano_polaca_WZ._GR._31.JPG",
+
+damage:75,
+defense:35,
+speed:45,
+difficulty:70
+},
+
+assassin:{
+name:"Assassin",
+
+desc:"Самый быстрый класс. Убивает большинство противников одним ударом. Для уничтожения танка должен атаковать сзади.",
+
+playerImg:"https://r1.ilikewallpaper.net/iphone-15-pro-plus-wallpapers/download-153067/assassins-creed-codename-jade-5k.jpg",
+
+vehicleName:"Штурмовой экзоскелет",
+
+vehicleDesc:"Минимальная защита и максимальная скорость. Идеален для скрытных атак.",
+
+vehicleImg:"https://semin-knife.ru/upload/iblock/f37/13mwny1el5q5rgfjhk8l8jsxdnib0jsf.jpg",
+
+damage:100,
+defense:15,
+speed:100,
+difficulty:90
+}
+
+};
+
+function showClass(id){
+
+const c = classes[id];
+
+document.getElementById("info").innerHTML = `
+
+<h2>${c.name}</h2>
+
+<p>${c.desc}</p>
+
+<img src="${c.playerImg}">
+
+<h3 class="section-title">Техника / Боевая единица</h3>
+
+<p>${c.vehicleDesc}</p>
+
+<img src="${c.vehicleImg}">
+
+<h3 class="section-title">Характеристики</h3>
+
+<div class="stats">
+
+<div class="stat">
+Урон
+<div class="bar">
+<div class="fill damage" style="width:${c.damage}%"></div>
+</div>
+</div>
+
+<div class="stat">
+Защита
+<div class="bar">
+<div class="fill defense" style="width:${c.defense}%"></div>
+</div>
+</div>
+
+<div class="stat">
+Скорость
+<div class="bar">
+<div class="fill speed" style="width:${c.speed}%"></div>
+</div>
+</div>
+
+<div class="stat">
+Сложность
+<div class="bar">
+<div class="fill difficulty" style="width:${c.difficulty}%"></div>
+</div>
+</div>
+
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
